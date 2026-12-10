@@ -12,7 +12,7 @@ import { ROOMS } from "@/lib/rooms";
 import { whatsappLink } from "@/lib/contact";
 import { pageHead } from "@/lib/head";
 import { getTourArtwork } from "@/lib/tourArt";
-import hero from "@/assets/hero.jpg";
+const hero = "/images/covers/home.jpg";
 import lagoon from "@/assets/lagoon.jpg";
 
 export const Route = createFileRoute("/")({

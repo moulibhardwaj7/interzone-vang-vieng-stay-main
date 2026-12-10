@@ -5,7 +5,7 @@ import { PaymentMethods, PoliciesBox } from "@/components/site/Shared";
 import { Button } from "@/components/ui/button";
 import { whatsappLink } from "@/lib/contact";
 import { pageHead } from "@/lib/head";
-import img from "@/assets/room-garden.jpg";
+const img = "/images/covers/policies.jpg";
 
 export const Route = createFileRoute("/policies")({
   head: () => pageHead("Policies & Booking", "Check-in 14:00, check-out 12:00. 50% deposit, no cancellation fee and free date changes within one year."),

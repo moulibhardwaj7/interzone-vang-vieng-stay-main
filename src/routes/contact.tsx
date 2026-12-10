@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { CONTACT, whatsappLink, callLink } from "@/lib/contact";
 import { RestaurantInfo } from "@/components/site/RestaurantInfo";
-import heroImg from "@/assets/hero.jpg";
+const heroImg = "/images/covers/contact.jpg";
 
 export const Route = createFileRoute("/contact")({
   head: () => pageHead("Contact", "Reach Interzone Vangvieng Resort by WhatsApp, phone, Facebook or email. We speak English, Lao, Thai and Chinese."),

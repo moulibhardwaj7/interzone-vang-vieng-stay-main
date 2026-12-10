@@ -12,7 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { CONTACT, whatsappLink } from "@/lib/contact";
 import { calculatePickup } from "@/lib/rooms";
-import img from "@/assets/room-river.jpg";
+const img = "/images/covers/location.jpg";
 
 export const Route = createFileRoute("/location")({
   head: () => pageHead("Location & Transfers", "Directions to Interzone Vangvieng Resort, town and train station pickup from $5 per person, group rates and Vientiane airport transfers."),

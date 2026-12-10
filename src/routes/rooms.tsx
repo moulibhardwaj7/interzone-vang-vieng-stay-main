@@ -7,7 +7,7 @@ import { PageHero } from "@/components/site/Layout";
 import { ROOMS } from "@/lib/rooms";
 import { pageHead } from "@/lib/head";
 import { cn } from "@/lib/utils";
-import img from "@/assets/room-nordic.jpg";
+const img = "/images/covers/rooms.jpg";
 
 export const Route = createFileRoute("/rooms")({
   head: () => pageHead("Rooms & Rates", "Seven room types from $30 USD per night, tax included and fixed year-round, with free breakfast and Wi-Fi."),
