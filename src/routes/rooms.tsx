@@ -36,6 +36,23 @@ const LIBRARY_PHOTOS: { src: string; tag: "stay" | "adventures"; label: string }
   { src: "/images/IMG_6977.jpg", tag: "adventures", label: "Karst & River View 15" },
   { src: "/images/IMG_6978.jpg", tag: "stay", label: "Resort Snapshot 16" },
   { src: "/images/IMG_6979.jpg", tag: "stay", label: "Resort Snapshot 17" },
+  { src: "/images/surroundings/1.jpg", tag: "adventures", label: "Vang Vieng Surroundings 1" },
+  { src: "/images/surroundings/2.jpg", tag: "adventures", label: "Vang Vieng Surroundings 2" },
+  { src: "/images/surroundings/3.jpg", tag: "adventures", label: "Vang Vieng Surroundings 3" },
+  { src: "/images/surroundings/4.jpg", tag: "adventures", label: "Vang Vieng Surroundings 4" },
+  { src: "/images/surroundings/5.jpg", tag: "adventures", label: "Vang Vieng Surroundings 5" },
+  { src: "/images/surroundings/6.jpg", tag: "adventures", label: "Vang Vieng Surroundings 6" },
+  { src: "/images/surroundings/7.jpg", tag: "adventures", label: "Vang Vieng Surroundings 7" },
+  { src: "/images/surroundings/8.jpg", tag: "adventures", label: "Vang Vieng Surroundings 8" },
+  { src: "/images/surroundings/9.jpg", tag: "adventures", label: "Vang Vieng Surroundings 9" },
+  { src: "/images/surroundings/10.jpg", tag: "adventures", label: "Vang Vieng Surroundings 10" },
+  { src: "/images/surroundings/11.jpg", tag: "adventures", label: "Vang Vieng Surroundings 11" },
+  { src: "/images/surroundings/12.jpg", tag: "adventures", label: "Vang Vieng Surroundings 12" },
+  { src: "/images/surroundings/13.jpg", tag: "adventures", label: "Vang Vieng Surroundings 13" },
+  { src: "/images/surroundings/14.jpg", tag: "adventures", label: "Vang Vieng Surroundings 14" },
+  { src: "/images/surroundings/15.jpg", tag: "adventures", label: "Vang Vieng Surroundings 15" },
+  { src: "/images/surroundings/16.jpg", tag: "adventures", label: "Vang Vieng Surroundings 16" },
+  { src: "/images/surroundings/17.jpg", tag: "adventures", label: "Vang Vieng Surroundings 17" },
 ];
 
 function Rooms() {

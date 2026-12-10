@@ -1,10 +1,5 @@
-import riverImg from "@/assets/room-river.jpg";
-import gardenImg from "@/assets/room-garden.jpg";
-import galaxyImg from "@/assets/room-galaxy.jpg";
-import nordicImg from "@/assets/room-nordic.jpg";
-import nordicFront from "@/assets/nordic-house-front.webp.asset.json";
-import nordicGarden from "@/assets/nordic-house-garden.webp.asset.json";
-import twinImg from "@/assets/room-twin.jpg";
+const roomImages = (folder: string, count: number) =>
+  Array.from({ length: count }, (_, i) => `/images/rooms/${folder}/${i + 1}.jpg`);
 
 export type RoomView = "river" | "garden";
 export interface Room {
@@ -22,13 +17,13 @@ export interface Room {
 }
 
 export const ROOMS: Room[] = [
-  { id: "bungalow-river", name: "Bungalow River View", units: 5, price: 40, adults: 2, beds: 1, view: "river", bath: "bathtub", bathrooms: 1, images: [riverImg, gardenImg] },
-  { id: "bungalow-garden", name: "Bungalow Garden View", units: 4, price: 35, adults: 2, beds: 1, view: "garden", bath: "shower", bathrooms: 1, images: [gardenImg, riverImg] },
-  { id: "galaxy", name: "Galaxy House", units: 6, price: 30, adults: 2, beds: 1, view: "garden", bath: "shower", bathrooms: 1, images: [galaxyImg, gardenImg] },
-  { id: "nordic-1", name: "Nordic House (1 Bedroom)", units: 1, price: 45, adults: 2, beds: 1, view: "garden", bath: "shower", bathrooms: 1, images: [nordicFront.url, nordicGarden.url] },
-  { id: "nordic-2", name: "Nordic House (2 Bedrooms)", units: 4, price: 55, adults: 4, beds: 2, view: "garden", bath: "shower", bathrooms: 1, images: [nordicGarden.url, nordicFront.url] },
-  { id: "twin-small", name: "Twin Nordic House with Small Karaoke Room", units: 1, price: 150, adults: 8, beds: 4, view: "garden", bath: "shower", bathrooms: 2, karaoke: "small", images: [twinImg, nordicImg] },
-  { id: "twin-large", name: "Twin Nordic House with Large Karaoke Room", units: 1, price: 180, adults: 8, beds: 4, view: "garden", bath: "shower", bathrooms: 2, karaoke: "large", images: [twinImg, nordicImg] },
+  { id: "bungalow-river", name: "Bungalow River View", units: 5, price: 40, adults: 2, beds: 1, view: "river", bath: "bathtub", bathrooms: 1, images: roomImages("bungalow-river-view", 11) },
+  { id: "bungalow-garden", name: "Bungalow Garden View", units: 4, price: 35, adults: 2, beds: 1, view: "garden", bath: "shower", bathrooms: 1, images: roomImages("bungalow-garden-view", 6) },
+  { id: "galaxy", name: "Galaxy House", units: 6, price: 30, adults: 2, beds: 1, view: "garden", bath: "shower", bathrooms: 1, images: roomImages("galaxy-house", 7) },
+  { id: "nordic-1", name: "Nordic House (1 Bedroom)", units: 1, price: 45, adults: 2, beds: 1, view: "garden", bath: "shower", bathrooms: 1, images: roomImages("nordic-house-with-1-bedroom", 10) },
+  { id: "nordic-2", name: "Nordic House (2 Bedrooms)", units: 4, price: 55, adults: 4, beds: 2, view: "garden", bath: "shower", bathrooms: 1, images: roomImages("nordic-house-with-2-bedrooms", 11) },
+  { id: "twin-small", name: "Twin Nordic House with Small Karaoke Room", units: 1, price: 150, adults: 8, beds: 4, view: "garden", bath: "shower", bathrooms: 2, karaoke: "small", images: roomImages("twin-nordic-house-with-small-party-room", 9) },
+  { id: "twin-large", name: "Twin Nordic House with Large Karaoke Room", units: 1, price: 180, adults: 8, beds: 4, view: "garden", bath: "shower", bathrooms: 2, karaoke: "large", images: roomImages("twin-nordic-house-with-large-party-room", 19) },
 ];
 
 export const EXTRA_BED_PRICE = 10;

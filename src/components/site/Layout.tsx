@@ -15,7 +15,7 @@ const NAV: { to: "/" | "/rooms" | "/location" | "/policies" | "/tours" | "/conta
 export function Logo({ light }: { light?: boolean }) {
   return (
     <Link to="/" className="flex items-center gap-2">
-      <img src="/favicon.svg" alt="" width={32} height={32} />
+      <img src="/images/logo/interzone-logo.jpg" alt="Interzone Vangvieng Resort" className="h-10 w-auto rounded" />
       <span className={cn("font-serif text-lg leading-tight", light ? "text-background" : "text-foreground")}>
         Interzone <span className="block text-[10px] font-sans uppercase tracking-[0.25em] text-muted-foreground">Vangvieng Resort</span>
       </span>
