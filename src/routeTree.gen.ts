@@ -12,9 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as LocationRouteImport } from './routes/location'
+import { Route as OwnerRouteImport } from './routes/owner'
 import { Route as PoliciesRouteImport } from './routes/policies'
 import { Route as RoomsRouteImport } from './routes/rooms'
 import { Route as ToursRouteImport } from './routes/tours'
+import { Route as OwnerLoginRouteImport } from './routes/owner.login'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -29,6 +31,11 @@ const ContactRoute = ContactRouteImport.update({
 const LocationRoute = LocationRouteImport.update({
   id: '/location',
   path: '/location',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OwnerRoute = OwnerRouteImport.update({
+  id: '/owner',
+  path: '/owner',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PoliciesRoute = PoliciesRouteImport.update({
@@ -46,51 +53,81 @@ const ToursRoute = ToursRouteImport.update({
   path: '/tours',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OwnerLoginRoute = OwnerLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => OwnerRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/location': typeof LocationRoute
+  '/owner': typeof OwnerRouteWithChildren
   '/policies': typeof PoliciesRoute
   '/rooms': typeof RoomsRoute
   '/tours': typeof ToursRoute
+  '/owner/login': typeof OwnerLoginRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/location': typeof LocationRoute
+  '/owner': typeof OwnerRouteWithChildren
   '/policies': typeof PoliciesRoute
   '/rooms': typeof RoomsRoute
   '/tours': typeof ToursRoute
+  '/owner/login': typeof OwnerLoginRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/location': typeof LocationRoute
+  '/owner': typeof OwnerRouteWithChildren
   '/policies': typeof PoliciesRoute
   '/rooms': typeof RoomsRoute
   '/tours': typeof ToursRoute
+  '/owner/login': typeof OwnerLoginRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contact' | '/location' | '/policies' | '/rooms' | '/tours'
+  fullPaths:
+    | '/'
+    | '/contact'
+    | '/location'
+    | '/owner'
+    | '/policies'
+    | '/rooms'
+    | '/tours'
+    | '/owner/login'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contact' | '/location' | '/policies' | '/rooms' | '/tours'
+  to:
+    | '/'
+    | '/contact'
+    | '/location'
+    | '/owner'
+    | '/policies'
+    | '/rooms'
+    | '/tours'
+    | '/owner/login'
   id:
     | '__root__'
     | '/'
     | '/contact'
     | '/location'
+    | '/owner'
     | '/policies'
     | '/rooms'
     | '/tours'
+    | '/owner/login'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactRoute: typeof ContactRoute
   LocationRoute: typeof LocationRoute
+  OwnerRoute: typeof OwnerRouteWithChildren
   PoliciesRoute: typeof PoliciesRoute
   RoomsRoute: typeof RoomsRoute
   ToursRoute: typeof ToursRoute
@@ -119,6 +156,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/owner': {
+      id: '/owner'
+      path: '/owner'
+      fullPath: '/owner'
+      preLoaderRoute: typeof OwnerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/policies': {
       id: '/policies'
       path: '/policies'
@@ -140,13 +184,31 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToursRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/owner/login': {
+      id: '/owner/login'
+      path: '/login'
+      fullPath: '/owner/login'
+      preLoaderRoute: typeof OwnerLoginRouteImport
+      parentRoute: typeof OwnerRoute
+    }
   }
 }
+
+interface OwnerRouteChildren {
+  OwnerLoginRoute: typeof OwnerLoginRoute
+}
+
+const OwnerRouteChildren: OwnerRouteChildren = {
+  OwnerLoginRoute: OwnerLoginRoute,
+}
+
+const OwnerRouteWithChildren = OwnerRoute._addFileChildren(OwnerRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactRoute: ContactRoute,
   LocationRoute: LocationRoute,
+  OwnerRoute: OwnerRouteWithChildren,
   PoliciesRoute: PoliciesRoute,
   RoomsRoute: RoomsRoute,
   ToursRoute: ToursRoute,

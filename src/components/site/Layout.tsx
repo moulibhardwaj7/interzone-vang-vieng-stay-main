@@ -29,7 +29,7 @@ function LangSwitch() {
     <div className="flex rounded-full border border-border p-0.5 text-xs font-medium" role="group" aria-label="Language">
       {LANGS.map((l) => (
         <button key={l} onClick={() => setLang(l)} aria-pressed={lang === l}
-          className={cn("rounded-full px-2.5 py-1 uppercase transition-colors", lang === l ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground")}>{l === "zh" ? "中文" : l}</button>
+          className={cn("rounded-full px-2.5 py-1 uppercase transition-colors", lang === l ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground")}>{l === "zh" ? "中文" : l === "lo" ? "LA" : l}</button>
       ))}
     </div>
   );

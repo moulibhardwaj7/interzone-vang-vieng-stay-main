@@ -1,3 +1,4 @@
+import { Coffee as CoffeeIc, Wifi as WifiIc, Utensils as UtensilsIc, Music as MusicIc, Car as CarIc, Map as MapIc, GraduationCap as SchoolIc, Briefcase as BriefcaseIc, Tent as TentIc, Flame as FlameIc } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Mountain, Leaf, Compass, Heart, Languages, Car, Map } from "lucide-react";
@@ -68,6 +69,50 @@ function Index() {
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {ROOMS.filter((r) => ["bungalow-river", "nordic-2", "twin-large"].includes(r.id)).map((r) => <RoomCard key={r.id} room={r} />)}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 py-24">
+        <h2 className="text-center font-serif text-4xl md:text-5xl">Our Facilities</h2>
+        <p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground">Everything you need for a comfortable riverside stay.</p>
+        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            { I: CoffeeIc, t: "Free Breakfast", d: "Start your day with breakfast included in your stay." },
+            { I: WifiIc, t: "Free Wi-Fi", d: "Stay connected throughout the resort." },
+            { I: UtensilsIc, t: "Restaurant", d: "Enjoy meals at the resort, with views of the river." },
+            { I: MusicIc, t: "Karaoke Rooms", d: "Small and large karaoke rooms for groups and parties." },
+            { I: CarIc, t: "Pickup & Transfers", d: "Local and airport transfers can be arranged." },
+            { I: MapIc, t: "Tours & Activities", d: "River adventures, caves and blue lagoons nearby." },
+          ].map(({ I, t: title, d }) => (
+            <div key={title} className="flex gap-4 rounded-2xl border border-border p-6">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-river-soft text-river"><I className="h-5 w-5" /></span>
+              <div><h3 className="font-serif text-xl">{title}</h3><p className="mt-1 text-sm text-muted-foreground">{d}</p></div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-secondary py-24">
+        <div className="mx-auto max-w-7xl px-4">
+          <h2 className="text-center font-serif text-4xl md:text-5xl">Groups &amp; Activities</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground">Planning something for a larger group? Interzone is a great base for school camps, company outings and more.</p>
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { I: SchoolIc, t: "School Camps", d: "Space for students and teachers, with outdoor activities nearby." },
+              { I: BriefcaseIc, t: "Company Outings", d: "Team trips, with karaoke rooms and room for the whole group." },
+              { I: TentIc, t: "Camping", d: "Camp by the river and enjoy the mountain views." },
+              { I: FlameIc, t: "BBQ", d: "Evening barbecues for groups, friends and families." },
+            ].map(({ I, t: title, d }) => (
+              <div key={title} className="rounded-2xl bg-background p-6 text-center shadow-sm">
+                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-river-soft text-river"><I className="h-6 w-6" /></span>
+                <h3 className="mt-5 font-serif text-2xl">{title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{d}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 text-center">
+            <Button asChild variant="gold" size="lg"><a href={whatsappLink("Hello Interzone Vangvieng Resort, I would like to ask about a group booking.")} target="_blank" rel="noopener noreferrer">Ask about group bookings</a></Button>
           </div>
         </div>
       </section>
