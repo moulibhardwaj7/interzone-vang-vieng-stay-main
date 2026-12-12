@@ -98,16 +98,18 @@ function Index() {
           <h2 className="text-center font-serif text-4xl md:text-5xl">Groups &amp; Activities</h2>
           <p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground">Planning something for a larger group? Interzone is a great base for school camps, company outings and more.</p>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { I: SchoolIc, t: "School Camps", d: "Space for students and teachers, with outdoor activities nearby." },
-              { I: BriefcaseIc, t: "Company Outings", d: "Team trips, with karaoke rooms and room for the whole group." },
-              { I: TentIc, t: "Camping", d: "Camp by the river and enjoy the mountain views." },
-              { I: FlameIc, t: "BBQ", d: "Evening barbecues for groups, friends and families." },
-            ].map(({ I, t: title, d }) => (
-              <div key={title} className="rounded-2xl bg-background p-6 text-center shadow-sm">
-                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-river-soft text-river"><I className="h-6 w-6" /></span>
-                <h3 className="mt-5 font-serif text-2xl">{title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{d}</p>
+             {[
+              { img: "/images/groups-activities/school-camps.jpeg", t: "School Camps", d: "Space for students and teachers, with outdoor activities nearby." },
+              { img: "/images/groups-activities/company-outings.jpeg", t: "Company Outings", d: "Team trips, with karaoke rooms and room for the whole group." },
+              { img: "/images/groups-activities/camping.jpeg", t: "Camping", d: "Camp by the river and enjoy the mountain views." },
+              { img: "/images/groups-activities/bbq.jpeg", t: "BBQ", d: "Evening barbecues for groups, friends and families." },
+            ].map(({ img, t: title, d }) => (
+              <div key={title} className="overflow-hidden rounded-2xl bg-background text-center shadow-sm">
+                <img src={img} alt={title} className="h-48 w-full object-cover" loading="lazy" />
+                <div className="p-6">
+                  <h3 className="font-serif text-2xl">{title}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{d}</p>
+                </div>
               </div>
             ))}
           </div>
