@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { ROOMS, calculateQuote, nightsBetween } from "@/lib/rooms";
 import { useT, useLang, type Lang } from "@/lib/i18n";
 import { CONTACT, whatsappLink } from "@/lib/contact";
+import { supabase } from "@/lib/supabase";
 
 interface Prefill { roomId?: string; checkIn?: string; checkOut?: string; adults?: number }
 const Ctx = createContext<{ openBooking: (p?: Prefill) => void }>({ openBooking: () => {} });
@@ -58,6 +59,37 @@ function BookingForm({ prefill, onDone }: { prefill: Prefill; onDone: () => void
 
   const guard = () => { if (!valid) { toast.error(t("book.invalid")); return false; } return true; };
 
+  const saved = useRef(false);
+  const saveBooking = () => {
+    if (saved.current || !supabase) return;
+    saved.current = true;
+    const isEmail = f.contact.includes("@");
+    const notes = [
+      `Contact: ${f.contact}`,
+      `Adults: ${f.adults}, Children: ${f.children}`,
+      `Extra bed: ${f.extraBeds ? "Yes" : "No"}`,
+      `Pickup: ${f.pickup ? "Yes" : "No"}`,
+      `Language: ${f.lang.toUpperCase()}`,
+      `Quote: ${usd(q.total)} USD, deposit ${usd(q.deposit)} USD`,
+    ].join(" | ");
+    supabase
+      .from("bookings")
+      .insert({
+        guest_name: f.name.trim(),
+        guest_email: isEmail ? f.contact.trim() : "",
+        guest_phone: isEmail ? null : f.contact.trim(),
+        room_id: room.id,
+        check_in: f.checkIn,
+        check_out: f.checkOut,
+        guests_count: f.adults + f.children,
+        notes,
+        status: "pending",
+      })
+      .then(({ error }) => {
+        if (error) { console.error("Booking save failed:", error.message); saved.current = false; }
+      });
+  };
+
   return (
     <>
       <DialogHeader><DialogTitle className="font-serif text-3xl">{t("book.title")}</DialogTitle></DialogHeader>
@@ -88,8 +120,8 @@ function BookingForm({ prefill, onDone }: { prefill: Prefill; onDone: () => void
         <Row l={t("book.deposit")} v={`${usd(q.deposit)} USD`} strong />
       </div>
       <div className="grid gap-2 sm:grid-cols-3">
-        <Button asChild variant="gold"><a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" onClick={(e) => { if (!guard()) e.preventDefault(); else onDone(); }}>{t("book.submit")}</a></Button>
-        <Button asChild variant="outline"><a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" onClick={(e) => { if (!guard()) e.preventDefault(); }}>{t("book.whatsapp")}</a></Button>
+        <Button asChild variant="gold"><a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" onClick={(e) => { if (!guard()) e.preventDefault(); else { saveBooking(); onDone(); } }}>{t("book.submit")}</a></Button>
+        <Button asChild variant="outline"><a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" onClick={(e) => { if (!guard()) e.preventDefault(); else saveBooking(); }}>{t("book.whatsapp")}</a></Button>
         <Button asChild variant="outline"><a href={CONTACT.facebookUrl} target="_blank" rel="noopener noreferrer">{t("book.messenger")}</a></Button>
       </div>
     </>
