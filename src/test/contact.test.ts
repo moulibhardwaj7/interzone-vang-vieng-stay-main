@@ -34,7 +34,7 @@ describe("resort contact destinations", () => {
   });
   it("shows the coordinates resolved from the official location", () => expect(CONTACT.gps).toBe("18.9429279, 102.4357408"));
   it("shows the resort's official email as a mailto link", () => {
-    expect(CONTACT.email).toBe("interzone-resort@gmail.com");
-    expect(`mailto:${CONTACT.email}`).toBe("mailto:interzone-resort@gmail.com");
+    expect(CONTACT.email).toBe("interzoneresort@gmail.com");
+    expect(`mailto:${CONTACT.email}`).toBe("mailto:interzoneresort@gmail.com");
   });
 });

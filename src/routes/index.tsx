@@ -12,7 +12,7 @@ import { RestaurantInfo } from "@/components/site/RestaurantInfo";
 import { ROOMS } from "@/lib/rooms";
 import { whatsappLink } from "@/lib/contact";
 import { pageHead } from "@/lib/head";
-import { getTourArtwork } from "@/lib/tourArt";
+import { getTourArt } from "@/lib/tourArt";
 const hero = "/images/covers/home.jpg";
 import lagoon from "@/assets/lagoon.jpg";
 
@@ -95,7 +95,7 @@ function Index() {
 
       <section className="bg-secondary py-24">
         <div className="mx-auto max-w-7xl px-4">
-          <h2 className="text-center font-serif text-4xl md:text-5xl">Groups &amp; Activities</h2>
+          <h2 className="text-center font-serif text-4xl md:text-5xl">Groups & Activities</h2>
           <p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground">Planning something for a larger group? Interzone is a great base for school camps, company outings and more.</p>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
              {[
@@ -141,7 +141,7 @@ function Index() {
               </div>
             </div>
             <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-gold/40 bg-stone-950/80 p-8 shadow-xl backdrop-blur-xs">
-              <img src={getTourArtwork(["tour.climbing", "tour.kayak", "tour.lagoon1"]).src} alt="" loading="lazy" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35" />
+              <img src={getTourArt("full-day", 1)?.src ?? lagoon} alt="" loading="lazy" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35" />
               <div className="relative">
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gold/25 text-gold"></span>
                 <h3 className="mt-5 font-serif text-2xl text-white">{t("home.tourTitle")}</h3>

@@ -5,7 +5,7 @@ export const CONTACT = {
   whatsappNumber: "8562088899887",
   whatsappDisplay: "+856 20 88899887",
   facebookUrl: "https://www.facebook.com/share/1Dgs4Fyi6P/?mibextid=wwXIfr",
-  email: "interzone-resort@gmail.com",
+  email: "interzoneresort@gmail.com",
   // Official Google Maps location (short link).
   googleMapsUrl: "https://maps.app.goo.gl/zRP2Gdv2e87obnrt9",
   // Free, keyless embed of the resort pin itself.
